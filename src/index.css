@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-tarunai-black: #030303;
+  --color-tarunai-gold: #d4af37;
+  --color-tarunai-cream: #f8f3ec;
+
+  --font-serif: "Cormorant Garamond", "Times New Roman", serif;
+  --blur-4xl: 40px;
+}
+
+@layer base {
+  body {
+    @apply bg-tarunai-black text-tarunai-cream antialiased overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+  
+  .glass-dark {
+    @apply bg-black/40 backdrop-blur-lg border border-white/5;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-tarunai-gold to-yellow-200;
+  }
+
+  .gold-glow {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+  }
+
+  .hover-gold-glow:hover {
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0B0B;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B4952F;
+}
+
+/* Hide scrollbar for gallery masonry but allow scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
